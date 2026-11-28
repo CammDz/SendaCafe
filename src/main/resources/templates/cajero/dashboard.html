@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="15"><title>Módulo de caja | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">PUNTO DE PAGO</p><h1>Panel de caja</h1><p class="muted">Confirma el pago para liberar los pedidos a preparación.</p></div><span class="role-pill">Cajero</span></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div><div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <section class="stats-grid"><article class="stat-card"><span class="stat-icon">▣</span><p class="stat-label">Pendientes por cobrar</p><strong th:text="${pendingCount}">0</strong><span class="stat-foot">Se actualiza cada 15 segundos</span></article></section>
+    <section class="section-heading"><div><p class="eyebrow">COLA DE CAJA</p><h2>Pedidos recibidos</h2></div></section>
+    <div class="orders-list">
+        <article class="order-card" th:each="order : ${orders}">
+            <div class="order-header"><div><span class="order-number" th:text="${'Pedido #' + order.id}">Pedido</span><span class="order-table" th:text="${' · Mesa ' + order.tableNumber}">Mesa</span></div><span class="status status-pending">RECIBIDO_SIN_PAGAR</span></div>
+            <p class="order-date" th:text="${'Cliente: ' + order.customer.fullName + ' · ' + #temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Cliente y fecha</p>
+            <div class="order-items"><div class="order-item" th:each="item : ${order.items}"><span th:text="${item.quantity + ' × ' + item.productName}">Producto</span><span th:text="${item.preparationArea.label}">Barra</span><strong th:text="${'$' + #numbers.formatDecimal(item.subtotal, 0, 'POINT', 0, 'COMMA')}">$0</strong></div></div>
+            <div class="order-pricing"><div><span>Subtotal</span><strong th:text="${'$' + #numbers.formatDecimal(order.subtotal, 0, 'POINT', 2, 'COMMA')}">$0</strong></div><div><span>Servicio a la mesa (10%)</span><strong th:text="${'$' + #numbers.formatDecimal(order.serviceCharge, 0, 'POINT', 2, 'COMMA')}">$0</strong></div></div>
+            <div class="order-total"><span>Total a cobrar</span><strong th:text="${'$' + #numbers.formatDecimal(order.total, 0, 'POINT', 2, 'COMMA')}">$0</strong></div>
+            <form class="staff-action" th:action="@{/cajero/pedidos/{id}/pagar(id=${order.id})}" method="post"><label th:for="${'method-' + order.id}">Método de pago</label><select th:id="${'method-' + order.id}" name="paymentMethod" required><option th:each="method : ${paymentMethods}" th:value="${method}" th:text="${method.label}">Efectivo</option></select><button class="button button-primary" type="submit">Confirmar pago y enviar a preparación →</button></form>
+        </article>
+        <div class="empty-state large-empty" th:if="${#lists.isEmpty(orders)}"><span>✓</span><h3>No hay pagos pendientes</h3><p>Cuando un cliente cree un pedido, aparecerá en esta cola.</p></div>
+    </div>
+</main>
+</body></html>

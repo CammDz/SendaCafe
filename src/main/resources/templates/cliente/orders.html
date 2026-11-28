@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="15"><title>Mis pedidos | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">SEGUIMIENTO EN LÍNEA</p><h1>Mis pedidos</h1><p class="muted">Puedes ver cómo avanza cada pedido. Esta pantalla se actualiza cada 15 segundos.</p></div><a class="button button-primary" th:href="@{/cliente/menu}">＋ Nuevo pedido</a></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <div class="orders-list">
+        <article class="order-card" th:each="order : ${orders}">
+            <div class="order-header"><div><span class="order-number" th:text="${'Pedido #' + order.id}">Pedido #1</span><span class="order-table" th:text="${' · Mesa ' + order.tableNumber}">Mesa</span></div><span class="status" th:classappend="${order.status.name() == 'RECIBIDO_SIN_PAGAR'} ? ' status-pending' : (${order.status.name() == 'ENTREGADO'} ? ' status-active' : (${order.status.name() == 'CANCELADO'} ? ' status-inactive' : ' status-info'))" th:text="${order.status}">Estado</span></div>
+            <p class="order-date" th:text="${#temporals.format(order.createdAt, 'dd/MM/yyyy HH:mm')}">Fecha</p>
+            <div class="progress-track" th:if="${order.status.name() != 'CANCELADO'}">
+                <span th:classappend="${order.status.ordinal() >= 0} ? ' reached' : ''">Recibido</span>
+                <span th:classappend="${order.status.ordinal() >= 1} ? ' reached' : ''">Pagado</span>
+                <span th:classappend="${order.status.ordinal() >= 2} ? ' reached' : ''">Preparando</span>
+                <span th:classappend="${order.status.ordinal() >= 3} ? ' reached' : ''">Listo</span>
+                <span th:classappend="${order.status.ordinal() >= 4} ? ' reached' : ''">Entregado</span>
+            </div>
+            <div class="order-items"><div class="order-item" th:each="item : ${order.items}"><span th:text="${item.quantity + ' × ' + item.productName}">1 x Café</span><span class="station-tag" th:text="${item.preparationArea.label}">Barra</span><strong th:text="${'$' + #numbers.formatDecimal(item.subtotal, 0, 'POINT', 0, 'COMMA')}">$0</strong></div></div>
+            <div class="order-pricing"><div><span>Subtotal</span><strong th:text="${'$' + #numbers.formatDecimal(order.subtotal, 0, 'POINT', 2, 'COMMA')}">$0</strong></div><div><span>Servicio a la mesa (10%)</span><strong th:text="${'$' + #numbers.formatDecimal(order.serviceCharge, 0, 'POINT', 2, 'COMMA')}">$0</strong></div></div>
+            <div class="order-total"><span>Total</span><strong th:text="${'$' + #numbers.formatDecimal(order.total, 0, 'POINT', 2, 'COMMA')}">$0</strong></div>
+            <p class="order-note" th:if="${order.status.name() == 'RECIBIDO_SIN_PAGAR'}">Esperando confirmación del Cajero.</p>
+            <p class="order-note" th:if="${order.status.name() == 'PAGADO'}">Pago confirmado. El equipo de preparación recibirá la orden.</p>
+            <p class="order-note" th:if="${order.status.name() == 'EN_PREPARACION'}">Tu pedido está siendo preparado.</p>
+            <p class="order-note" th:if="${order.status.name() == 'LISTO_PARA_ENTREGA'}">¡Tu pedido está listo! El Mesero lo llevará a tu mesa.</p>
+            <p class="order-note" th:if="${order.status.name() == 'ENTREGADO'}">Pedido entregado. ¡Gracias por visitarnos!</p>
+            <p class="order-note" th:if="${order.status.name() == 'CANCELADO'}">Pedido cancelado: <span th:text="${order.cancellationReason}">Motivo</span></p>
+            <p class="form-hint" th:if="${order.status.name() == 'PAGADO'}">Si ya pagaste, solicita al Cajero el ajuste del pago; esta versión no procesa reembolsos automáticos.</p>
+            <form th:if="${order.status.name() == 'RECIBIDO_SIN_PAGAR' or order.status.name() == 'PAGADO'}" th:action="@{/cliente/pedidos/{id}/cancelar(id=${order.id})}" method="post" class="cancel-order-form">
+                <label th:for="${'reason-' + order.id}">Motivo (opcional)</label><input th:id="${'reason-' + order.id}" name="reason" maxlength="250" placeholder="¿Por qué deseas cancelar?"><button class="button button-danger" type="submit" onclick="return confirm('¿Seguro que deseas cancelar este pedido?');">Cancelar pedido</button>
+            </form>
+        </article>
+        <div class="empty-state large-empty" th:if="${#lists.isEmpty(orders)}"><span>▤</span><h3>Aún no tienes pedidos</h3><p>Cuando envíes un pedido desde el menú, aparecerá aquí.</p><a class="button button-primary" th:href="@{/cliente/menu}">Explorar menú</a></div>
+    </div>
+</main></body></html>

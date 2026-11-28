@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Panel administrador | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">CENTRO DE CONTROL</p><h1>Panel de administración</h1><p class="muted">Gestiona el catálogo, los accesos y supervisa el recorrido de los pedidos.</p></div><span class="role-pill">Administrador</span></div>
+    <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">☕</span><p class="stat-label">Productos activos</p><strong th:text="${activeProducts}">0</strong><span class="stat-foot">Disponibles en el menú</span></article>
+        <article class="stat-card"><span class="stat-icon">♙</span><p class="stat-label">Usuarios registrados</p><strong th:text="${totalUsers}">0</strong><span class="stat-foot">Cinco perfiles de acceso</span></article>
+        <article class="stat-card"><span class="stat-icon">▤</span><p class="stat-label">Pedidos registrados</p><strong th:text="${totalOrders}">0</strong><span class="stat-foot">Todos los clientes</span></article>
+    </section>
+    <section class="section-heading"><div><p class="eyebrow">SPRINT 2 Y 3 · OPERACIÓN</p><h2>Estado de la operación</h2></div></section>
+    <section class="stats-grid">
+        <article class="stat-card"><p class="stat-label">Pendientes de pago</p><strong th:text="${unpaidOrders}">0</strong></article>
+        <article class="stat-card"><p class="stat-label">En preparación</p><strong th:text="${inPreparation}">0</strong></article>
+        <article class="stat-card"><p class="stat-label">Listos para entregar</p><strong th:text="${readyOrders}">0</strong></article>
+        <article class="stat-card"><p class="stat-label">Cancelados</p><strong th:text="${cancelledOrders}">0</strong></article>
+    </section>
+    <section class="section-heading"><div><p class="eyebrow">ADMINISTRACIÓN</p><h2>Herramientas del sistema</h2></div></section>
+    <div class="action-grid">
+        <a class="action-card" th:href="@{/admin/products}"><span class="action-icon">☕</span><div><h3>Catálogo de productos</h3><p>Crear productos, editar precios y asignar su área de preparación: barra o cocina.</p></div><span class="arrow">→</span></a>
+        <a class="action-card" th:href="@{/admin/users}"><span class="action-icon">♙</span><div><h3>Gestión de usuarios</h3><p>Consultar cuentas y habilitar o deshabilitar accesos.</p></div><span class="arrow">→</span></a>
+        <a class="action-card" th:href="@{/admin/pedidos}"><span class="action-icon">▤</span><div><h3>Seguimiento de pedidos</h3><p>Supervisar cliente, mesa, estado, pagos y empleados que atendieron cada orden.</p></div><span class="arrow">→</span></a>
+        <a class="action-card" th:href="@{/admin/reportes}"><span class="action-icon">◷</span><div><h3>Auditoría y reportes</h3><p>Consultar tiempos de preparación, cancelaciones y servicio cobrado.</p></div><span class="arrow">→</span></a>
+        <a class="action-card" th:href="@{/admin/codigo-qr}"><span class="action-icon">▦</span><div><h3>Códigos QR por mesa</h3><p>Generar accesos directos al menú digital mediante QR Server API.</p></div><span class="arrow">→</span></a>
+    </div>
+</main></body></html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="20"><title>Seguimiento de pedidos | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">SUPERVISIÓN OPERATIVA</p><h1>Seguimiento de pedidos</h1><p class="muted">El Administrador puede supervisar el flujo sin modificar estados.</p></div><span class="role-pill">Administrador</span></div>
+    <div class="table-card"><div class="table-scroll"><table>
+        <thead><tr><th>Pedido</th><th>Cliente / Mesa</th><th>Estado</th><th>Pago</th><th>Cajero</th><th>Preparó</th><th>Entregó</th><th>Servicio</th><th>Total</th></tr></thead>
+        <tbody><tr th:each="order : ${orders}">
+            <td class="primary-cell" th:text="${'#' + order.id}">#1</td>
+            <td><strong th:text="${order.customer.fullName}">Cliente</strong><br><span th:text="${'Mesa ' + order.tableNumber}">Mesa</span></td>
+            <td><span class="status" th:classappend="${order.status.name() == 'RECIBIDO_SIN_PAGAR'} ? ' status-pending' : (${order.status.name() == 'ENTREGADO'} ? ' status-active' : ' status-info')" th:text="${order.status}">Estado</span></td>
+            <td th:text="${order.paymentMethod == null ? 'Pendiente' : order.paymentMethod.label}">Pago</td>
+            <td th:text="${order.cashier == null ? '—' : order.cashier.fullName}">—</td>
+            <td th:text="${order.barista == null ? '—' : order.barista.fullName}">—</td>
+            <td th:text="${order.waiter == null ? '—' : order.waiter.fullName}">—</td>
+            <td th:text="${'$' + #numbers.formatDecimal(order.serviceCharge, 0, 'POINT', 2, 'COMMA')}">$0</td>
+            <td class="price-cell" th:text="${'$' + #numbers.formatDecimal(order.total, 0, 'POINT', 2, 'COMMA')}">$0</td>
+        </tr><tr th:if="${#lists.isEmpty(orders)}"><td colspan="9" class="empty-state">Todavía no existen pedidos.</td></tr></tbody>
+    </table></div></div>
+    <a class="back-link" th:href="@{/admin/dashboard}">← Volver al panel</a>
+</main></body></html>

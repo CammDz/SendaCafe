@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Usuarios | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">SEGURIDAD Y ACCESOS</p><h1>Usuarios del sistema</h1><p class="muted">El rol asignado determina los módulos a los que puede ingresar cada cuenta.</p></div><a class="button button-primary" th:href="@{/admin/users/new}">＋ Crear empleado</a></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <div class="table-card"><div class="table-scroll"><table>
+        <thead><tr><th>Nombre</th><th>Usuario</th><th>Rol</th><th>Acceso</th><th>Acción</th></tr></thead>
+        <tbody>
+        <tr th:each="user : ${users}">
+            <td class="primary-cell" th:text="${user.fullName}">Nombre</td><td th:text="${user.username}">usuario</td>
+            <td><span class="role-tag" th:text="${user.role}">ROL</span></td>
+            <td><span class="status" th:classappend="${user.active} ? ' status-active' : ' status-inactive'" th:text="${user.active} ? 'Activo' : 'Inactivo'">Activo</span></td>
+            <td><form th:action="@{/admin/users/{id}/toggle(id=${user.id})}" method="post"><button class="small-link danger-link" type="submit" th:text="${user.active} ? 'Desactivar' : 'Activar'">Desactivar</button></form></td>
+        </tr>
+        </tbody>
+    </table></div></div>
+    <p class="form-hint">Por seguridad, no es posible desactivar la cuenta con la que tienes iniciada esta sesión.</p>
+    <a class="back-link" th:href="@{/admin/dashboard}">← Volver al panel</a>
+</main>
+</body>
+</html>

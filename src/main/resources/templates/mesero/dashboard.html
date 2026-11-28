@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="15"><title>Entregas | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">PUNTO DE ENTREGA</p><h1>Pedidos listos para llevar</h1><p class="muted">La cola muestra únicamente pedidos terminados por preparación.</p></div><span class="role-pill">Mesero</span></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div><div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <section class="stats-grid"><article class="stat-card"><span class="stat-icon">♧</span><p class="stat-label">Listos para entregar</p><strong th:text="${readyCount}">0</strong><span class="stat-foot">Se actualiza cada 15 segundos</span></article></section>
+    <section class="section-heading"><div><p class="eyebrow">COLA DE ENTREGA</p><h2>Pedidos listos en barra / cocina</h2></div></section>
+    <div class="orders-list">
+        <article class="order-card" th:each="order : ${orders}">
+            <div class="order-header"><div><span class="order-number" th:text="${'Pedido #' + order.id}">Pedido</span><span class="order-table" th:text="${' · Mesa ' + order.tableNumber}">Mesa</span></div><span class="status status-active">LISTO_PARA_ENTREGA</span></div>
+            <p class="order-date" th:text="${'Cliente: ' + order.customer.fullName + ' · Preparó: ' + order.barista.fullName}">Detalle</p>
+            <div class="order-items"><div class="order-item" th:each="item : ${order.items}"><span th:text="${item.quantity + ' × ' + item.productName}">Producto</span><span class="station-tag" th:text="${item.preparationArea.label}">Barra</span></div></div>
+            <div class="order-total"><span>Total del pedido</span><strong th:text="${'$' + #numbers.formatDecimal(order.total, 0, 'POINT', 0, 'COMMA')}">$0</strong></div>
+            <form class="staff-action" th:action="@{/mesero/pedidos/{id}/entregar(id=${order.id})}" method="post"><button class="button button-primary" type="submit">Confirmar entrega en mesa ✓</button></form>
+        </article>
+        <div class="empty-state large-empty" th:if="${#lists.isEmpty(orders)}"><span>✓</span><h3>No hay pedidos pendientes de entrega</h3><p>Cuando el Barista marque un pedido como listo, aparecerá aquí.</p></div>
+    </div>
+</main>
+</body></html>

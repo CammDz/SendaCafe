@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nueva cuenta de empleado | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head><body>
+<div th:replace="~{fragments/nav :: navbar}"></div><main class="container narrow-container"><div class="page-heading"><div><p class="eyebrow">SEGURIDAD Y ACCESOS</p><h1>Crear cuenta de empleado</h1><p class="muted">El Administrador puede crear usuarios para Caja, Barra y Entregas.</p></div></div>
+<div class="alert alert-error" th:if="${error}" th:text="${error}"></div><form th:action="@{/admin/users/create}" method="post" class="form-panel form-stack">
+<label for="fullName">Nombre completo</label><input id="fullName" name="fullName" minlength="3" maxlength="120" th:value="${fullName}" required>
+<label for="username">Usuario</label><input id="username" name="username" minlength="3" maxlength="60" pattern="[a-zA-Z0-9._-]+" th:value="${username}" required>
+<label for="role">Rol</label><select id="role" name="role" required><option value="">Selecciona un rol</option><option th:each="role : ${staffRoles}" th:value="${role}" th:text="${role}"></option></select>
+<label for="password">Contraseña temporal</label><input id="password" name="password" type="password" minlength="8" maxlength="72" required>
+<label for="confirmPassword">Confirmar contraseña</label><input id="confirmPassword" name="confirmPassword" type="password" minlength="8" maxlength="72" required>
+<div class="form-actions"><button class="button button-primary" type="submit">Crear cuenta</button><a class="button button-secondary" th:href="@{/admin/users}">Cancelar</a></div></form></main></body></html>

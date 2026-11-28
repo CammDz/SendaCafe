@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Productos | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">ADMINISTRACIÓN</p><h1>Catálogo de productos</h1><p class="muted">Los productos activos aparecen en el menú que consulta el Cliente.</p></div><a class="button button-primary" th:href="@{/admin/products/new}">＋ Nuevo producto</a></div>
+    <div class="alert alert-success" th:if="${success}" th:text="${success}"></div>
+    <div class="table-card">
+        <div class="table-scroll"><table>
+            <thead><tr><th>Producto</th><th>Descripción</th><th>Precio</th><th>Área</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>
+            <tr th:each="product : ${products}">
+                <td class="primary-cell" th:text="${product.name}">Café</td>
+                <td class="description-cell" th:text="${product.description}">Descripción</td>
+                <td class="price-cell" th:text="${#numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')}">4.500</td>
+                <td th:text="${product.preparationArea.label}">Barra</td>
+                <td><span class="status" th:classappend="${product.active} ? ' status-active' : ' status-inactive'" th:text="${product.active} ? 'Activo' : 'Inactivo'">Activo</span></td>
+                <td><div class="inline-actions"><a class="small-link" th:href="@{/admin/products/{id}/edit(id=${product.id})}">Editar</a><form th:action="@{/admin/products/{id}/toggle(id=${product.id})}" method="post"><button class="small-link danger-link" type="submit" th:text="${product.active} ? 'Desactivar' : 'Activar'">Desactivar</button></form></div></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(products)}"><td colspan="6" class="empty-state">Todavía no hay productos registrados.</td></tr>
+            </tbody>
+        </table></div>
+    </div>
+    <a class="back-link" th:href="@{/admin/dashboard}">← Volver al panel</a>
+</main>
+</body>
+</html>

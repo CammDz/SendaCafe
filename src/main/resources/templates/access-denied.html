@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Acceso denegado | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body class="login-page">
+<main class="login-card standalone-error">
+    <div class="card-icon">🔒</div><p class="eyebrow">CONTROL DE ACCESO</p><h2>Acceso denegado</h2>
+    <p class="muted">Tu rol no tiene permisos para consultar este módulo. Vuelve a tu panel asignado o inicia sesión con una cuenta autorizada.</p>
+    <a class="button button-primary button-full" th:href="@{/dashboard}">Volver a mi panel →</a>
+</main>
+</body>
+</html>

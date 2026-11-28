@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Menú | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container">
+    <div class="page-heading"><div><p class="eyebrow">MENÚ DIGITAL</p><h1>¿Qué se te antoja hoy?</h1><p class="muted">Elige tus productos, indica tu mesa y envía el pedido.</p></div><span class="role-pill">Cliente</span></div>
+    <div class="alert alert-error" th:if="${error}" th:text="${error}"></div>
+    <div class="service-notice"><strong>Servicio a la mesa:</strong> se aplica automáticamente un 10% sobre el subtotal al confirmar el pedido.</div>
+    <form th:action="@{/cliente/pedidos}" method="post">
+        <section class="menu-grid">
+            <article class="menu-card" th:each="product : ${products}" th:attr="data-product-price=${product.price}">
+                <div class="product-visual"><span>☕</span></div>
+                <div class="product-content"><div><h3 th:text="${product.name}">Producto</h3><p th:text="${product.description}">Descripción</p></div>
+                    <div class="product-bottom"><strong th:text="${'$' + #numbers.formatDecimal(product.price, 0, 'POINT', 0, 'COMMA')}">$0</strong><label class="quantity-label">Cantidad<input type="number" min="0" max="20" value="0" th:name="${'quantity_' + product.id}"></label></div>
+                </div>
+            </article>
+            <div class="empty-menu" th:if="${#lists.isEmpty(products)}">No hay productos disponibles en este momento.</div>
+        </section>
+        <section class="cart-summary" aria-live="polite">
+            <div><span>Subtotal estimado</span><strong id="cartSubtotal">$0</strong></div>
+            <div><span>Servicio a la mesa (10%)</span><strong id="cartService">$0</strong></div>
+            <div class="cart-grand-total"><span>Total estimado</span><strong id="cartTotal">$0</strong></div>
+            <p class="form-hint">El valor definitivo se calcula nuevamente en el servidor al registrar el pedido.</p>
+        </section>
+        <section class="order-submit-card">
+            <div><p class="eyebrow">FINALIZAR PEDIDO</p><h2>¿En qué mesa estás?</h2><p class="muted">Tu pedido quedará registrado pendiente de pago.</p></div>
+            <div class="submit-controls"><label for="tableNumber">Número o código de mesa</label><input id="tableNumber" name="tableNumber" type="text" maxlength="30" th:value="${tableNumber}" placeholder="Ej. Mesa 04" required><button class="button button-primary" type="submit">Enviar pedido <span>→</span></button></div>
+        </section>
+    </form>
+</main>
+<script>
+const copMoney = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 2 });
+function updateCartEstimate() {
+    let subtotal = 0;
+    document.querySelectorAll('.menu-card').forEach(card => {
+        const input = card.querySelector('input[type="number"]');
+        const quantity = Math.max(0, Math.min(20, Number.parseInt(input.value || '0', 10) || 0));
+        const price = Number(card.dataset.productPrice || 0);
+        subtotal += price * quantity;
+    });
+    const service = Math.round(subtotal * 0.10 * 100) / 100;
+    document.getElementById('cartSubtotal').textContent = copMoney.format(subtotal);
+    document.getElementById('cartService').textContent = copMoney.format(service);
+    document.getElementById('cartTotal').textContent = copMoney.format(subtotal + service);
+}
+document.querySelectorAll('.menu-card input[type="number"]').forEach(input => input.addEventListener('input', updateCartEstimate));
+updateCartEstimate();
+</script>
+</body>
+</html>

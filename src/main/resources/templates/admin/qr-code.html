@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QR de mesa | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head><body>
+<div th:replace="~{fragments/nav :: navbar}"></div><main class="container narrow-container"><div class="page-heading"><div><p class="eyebrow">API EXTERNA · QR SERVER</p><h1>Generar QR para una mesa</h1><p class="muted">Imprime el código para que el cliente abra el menú digital directamente desde su celular.</p></div></div>
+<section class="qr-panel"><div class="form-stack"><label for="baseUrl">Dirección pública de SendaCafé</label><input id="baseUrl" type="url" placeholder="https://tu-dominio.com" required><p class="form-hint">Usa el dominio publicado o la IP local de tu computador (no localhost si escanearás desde otro dispositivo).</p><label for="table">Número o código de mesa</label><input id="table" type="text" maxlength="30" value="Mesa 01" required><button type="button" class="button button-primary" id="generateQr">Generar código QR</button></div><div class="qr-result" id="qrResult" hidden><img id="qrImage" alt="Código QR para abrir el menú de SendaCafé"><p id="qrTarget" class="qr-target"></p><a id="openMenu" target="_blank" rel="noopener" class="small-link">Probar enlace del menú →</a><button type="button" class="button button-secondary" id="printQr">Imprimir QR</button></div></section><p class="form-hint">API utilizada: QR Server (goQR.me), un servicio HTTP que genera imágenes PNG a partir de una URL. No necesita clave API. El QR contiene la dirección del menú y la mesa; el cliente deberá iniciar sesión o crear una cuenta antes de pedir.</p><a class="back-link" th:href="@{/admin/dashboard}">← Volver al panel</a></main>
+<script>
+const baseInput=document.getElementById('baseUrl');
+baseInput.value=window.location.origin;
+document.getElementById('generateQr').addEventListener('click',()=>{
+ const base=baseInput.value.trim().replace(/\/+$/,'');
+ const table=document.getElementById('table').value.trim();
+ if(!base || !table){alert('Indica una dirección válida y una mesa.');return;}
+ let parsed; try{parsed=new URL(base);}catch(e){alert('La dirección no es válida.');return;}
+ if(!['http:','https:'].includes(parsed.protocol)){alert('Usa una dirección HTTP o HTTPS.');return;}
+ const target=base+'/cliente/menu?mesa='+encodeURIComponent(table);
+ const qr='https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=12&data='+encodeURIComponent(target);
+ document.getElementById('qrImage').src=qr;
+ document.getElementById('qrTarget').textContent=target;
+ document.getElementById('openMenu').href=target;
+ document.getElementById('qrResult').hidden=false;
+});
+document.getElementById('printQr').addEventListener('click',()=>window.print());
+</script></body></html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav class="topbar" th:fragment="navbar">
+    <a class="brand" th:href="@{/dashboard}"><span class="brand-mark">S</span><span>Senda<span class="brand-light">Café</span></span></a>
+    <div class="nav-links">
+        <a sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/admin/dashboard}">Panel</a>
+        <a sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/admin/products}">Productos</a>
+        <a sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/admin/users}">Usuarios</a>
+        <a sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/admin/pedidos}">Pedidos</a>
+        <a sec:authorize="hasRole('ADMINISTRADOR')" th:href="@{/admin/reportes}">Reportes</a>
+        <a sec:authorize="hasRole('CLIENTE')" th:href="@{/cliente/menu}">Menú</a>
+        <a sec:authorize="hasRole('CLIENTE')" th:href="@{/cliente/pedidos}">Mis pedidos</a>
+        <a sec:authorize="hasRole('CAJERO')" th:href="@{/cajero/dashboard}">Caja</a>
+        <a sec:authorize="hasRole('BARISTA')" th:href="@{/barista/dashboard}">Preparación</a>
+        <a sec:authorize="hasRole('MESERO')" th:href="@{/mesero/dashboard}">Entregas</a>
+    </div>
+    <div class="nav-user"><span class="user-label" sec:authentication="name">usuario</span><form th:action="@{/logout}" method="post"><button class="logout-button" type="submit">Salir</button></form></div>
+</nav>
+</body>
+</html>

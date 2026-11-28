@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SendaCafé: café, sabores y pedidos organizados desde tu mesa.">
+    <title>SendaCafé | Cada pausa tiene su camino</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+</head>
+<body class="landing-page">
+<header class="landing-header">
+    <a class="brand landing-brand" th:href="@{/}" aria-label="SendaCafé inicio">
+        <span class="brand-mark">S</span><span>Senda<span class="brand-light">Café</span></span>
+    </a>
+    <nav class="landing-nav" aria-label="Navegación principal">
+        <a href="#experiencia">Nuestra esencia</a>
+        <a href="#favoritos">Favoritos</a>
+        <a href="#como-funciona">Cómo funciona</a>
+    </nav>
+    <a class="landing-login" th:href="@{/login}">Iniciar sesión <span>↗</span></a>
+</header>
+
+<main>
+    <section class="landing-hero">
+        <div class="hero-copy">
+            <p class="landing-eyebrow"><span></span> CAFÉ HECHO PARA DISFRUTAR</p>
+            <h1>Una pausa.<br><em>Un mejor camino.</em></h1>
+            <p class="hero-description">Tu café favorito, algo delicioso para acompañarlo y una experiencia de atención que fluye desde el primer momento.</p>
+            <div class="hero-actions">
+                <a class="landing-button landing-button-primary" th:href="@{/dashboard}">Descubrir el menú <span>→</span></a>
+                <a class="landing-text-link" href="#experiencia">Conoce SendaCafé <span>↓</span></a>
+            </div>
+            <div class="hero-note"><span class="note-dot"></span> Una experiencia sencilla, cálida y organizada</div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Taza de café sobre una mesa cálida">
+            <div class="hero-image-shade"></div>
+            <div class="hero-stamp"><span>☕</span><div><strong>Un buen café</strong><small>cambia el momento</small></div></div>
+            <div class="hero-side-label">PAUSA · SABOR · EXPERIENCIA</div>
+        </div>
+        <div class="hero-bottom-line"><span>01 / 03</span><span class="line"></span><span>EL CAMINO DEL BUEN CAFÉ</span></div>
+    </section>
+
+    <section class="essence-section" id="experiencia">
+        <div class="section-kicker">MÁS QUE UNA TAZA</div>
+        <div class="essence-grid">
+            <h2>Los buenos momentos<br>merecen <em>un buen café.</em></h2>
+            <p>En SendaCafé creemos que cada pausa tiene algo especial. Por eso reunimos sabores que reconfortan con una atención clara, ágil y pensada para ti.</p>
+        </div>
+        <div class="benefit-grid">
+            <article class="benefit-card"><span class="benefit-number">01</span><div class="benefit-icon">✦</div><h3>Sabores para disfrutar</h3><p>Bebidas y acompañamientos para hacer de cualquier momento uno especial.</p></article>
+            <article class="benefit-card"><span class="benefit-number">02</span><div class="benefit-icon">⌁</div><h3>Tu pedido, más fácil</h3><p>Consulta el menú y registra tu pedido desde una experiencia digital sencilla.</p></article>
+            <article class="benefit-card"><span class="benefit-number">03</span><div class="benefit-icon">♡</div><h3>Atención con cuidado</h3><p>Un equipo coordinado acompaña tu pedido hasta que llega a tu mesa.</p></article>
+        </div>
+    </section>
+
+    <section class="favorites-section" id="favoritos">
+        <div class="favorites-heading">
+            <div><p class="section-kicker">HECHOS PARA TU MOMENTO</p><h2>Algunos favoritos</h2></div>
+            <a class="landing-text-link" th:href="@{/dashboard}">Ver menú completo <span>→</span></a>
+        </div>
+        <div class="landing-products" th:if="${!#lists.isEmpty(featuredProducts)}">
+            <article class="landing-product" th:each="product, item : ${featuredProducts}">
+                <div class="landing-product-art" th:classappend="${item.index % 2 == 0 ? ' warm-art' : ' light-art'}">
+                    <span th:text="${#strings.containsIgnoreCase(product.name, 'croissant') ? '🥐' : (#strings.containsIgnoreCase(product.name, 'empanada') ? '🥟' : '☕')}">☕</span>
+                    <small th:text="${item.index < 2 ? 'SELECCIÓN SENDA' : 'PARA ACOMPAÑAR'}">SELECCIÓN SENDA</small>
+                </div>
+                <div class="landing-product-info">
+                    <div><h3 th:text="${product.name}">Café de la casa</h3><p th:text="${product.description}">Una pausa deliciosa.</p></div>
+                    <strong th:text="|$${#numbers.formatInteger(product.price, 1, 'POINT')}|">$4.500</strong>
+                </div>
+            </article>
+        </div>
+        <div class="landing-empty" th:if="${#lists.isEmpty(featuredProducts)}">Estamos preparando nuestro menú. Vuelve pronto para descubrirlo.</div>
+        <p class="menu-disclaimer">Los productos y precios corresponden al catálogo vigente de la cafetería.</p>
+    </section>
+
+    <section class="how-section" id="como-funciona">
+        <div class="how-copy"><p class="section-kicker">ASÍ DE SENCILLO</p><h2>Tu pedido sigue<br><em>su propio camino.</em></h2><p>Desde que eliges lo que te gusta hasta que recibes tu pedido, cada paso está pensado para que disfrutes sin complicaciones.</p><a class="landing-button landing-button-light" th:href="@{/login}">Entrar a SendaCafé <span>→</span></a></div>
+        <div class="how-steps">
+            <div class="how-step"><span>01</span><div><strong>Explora</strong><p>Descubre bebidas y acompañamientos.</p></div></div>
+            <div class="how-step"><span>02</span><div><strong>Elige</strong><p>Arma tu pedido y señala tu mesa.</p></div></div>
+            <div class="how-step"><span>03</span><div><strong>Disfruta</strong><p>El equipo se encarga del resto.</p></div></div>
+        </div>
+    </section>
+</main>
+
+<footer class="landing-footer">
+    <a class="brand landing-brand" th:href="@{/}"><span class="brand-mark">S</span><span>Senda<span class="brand-light">Café</span></span></a>
+    <p>Tu pausa, por el camino del buen café.</p>
+    <a th:href="@{/login}">Acceso al sistema ↗</a>
+    <small>© 2026 SendaCafé · Proyecto académico</small>
+</footer>
+</body>
+</html>

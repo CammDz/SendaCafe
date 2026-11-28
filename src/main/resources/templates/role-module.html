@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Módulo | SendaCafé</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body>
+<div th:replace="~{fragments/nav :: navbar}"></div>
+<main class="container narrow-container">
+    <div class="page-heading"><div><p class="eyebrow">ESPACIO DE TRABAJO</p><h1 th:text="${'Bienvenido, ' + roleName}">Bienvenido</h1><p class="muted">Tu cuenta inició sesión correctamente.</p></div><span class="role-pill" th:text="${roleName}">Rol</span></div>
+    <section class="form-card phase-card"><div class="phase-icon">✦</div><p class="eyebrow">MÓDULO PREPARADO PARA EL SPRINT 2</p><h2>Acceso por rol habilitado</h2><p th:text="${message}">Este módulo se ampliará en la siguiente entrega.</p><div class="info-banner"><strong>En esta primera fase</strong><p>Se comprueba el inicio de sesión y el aislamiento de permisos de los cinco roles. Las operaciones de este perfil se desarrollarán en el siguiente sprint.</p></div></section>
+</main>
+</body>
+</html>

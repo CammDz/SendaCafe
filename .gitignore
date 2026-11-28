@@ -1,0 +1,10 @@
+target/
+data/
+.env
+*.log
+
+.env.*
+!.env.clevercloud.example
+*.local.ps1
+*.local.launch
+*.local.txt
